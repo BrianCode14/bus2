@@ -1,0 +1,485 @@
+/* ============================
+   MAP APP - BusYA
+   CSS para la app principal con mapa
+   ============================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100%;
+    /* permitir desplazamiento vertical en móviles; mantener oculto overflow-x */
+    overflow-x: hidden;
+    overflow-y: auto;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: #fff;
+    /* permitir acciones táctiles por defecto (pan/scroll) */
+    touch-action: auto;
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    -ms-user-select: text;
+    user-select: text;
+}
+
+/* ============================
+   Animaciones
+   ============================ */
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(0, 123, 255, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(0, 123, 255, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(0, 123, 255, 0);
+    }
+}
+
+.user-marker {
+    animation: pulse 2s infinite;
+}
+
+/* ============================
+   Contenedor del Mapa
+   ============================ */
+.map-app-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.map-app-container .leaflet-container {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* ============================
+   Header Flotante
+   ============================ */
+.header-float {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+    color: white;
+    padding: 1rem;
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.header-float h5 {
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.header-status {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.status-badge {
+    font-size: 0.75rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: 20px;
+    font-weight: 600;
+    min-width: 80px;
+    text-align: center;
+}
+
+.status-badge.active {
+    background-color: #28a745;
+}
+
+.status-badge.inactive {
+    background-color: #dc3545;
+}
+
+/* ============================
+   Botones Flotantes (FAB)
+   ============================ */
+.fab-container {
+    position: fixed;
+    bottom: 90px;
+    left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 999;
+}
+
+.fab-button {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    transition: all 0.3s ease;
+    touch-action: manipulation;
+}
+
+.fab-button:active {
+    transform: scale(0.95);
+}
+
+.fab-button:hover {
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+
+.fab-primary {
+    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+}
+
+.fab-warning {
+    background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%);
+}
+
+.fab-info {
+    background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+}
+
+.fab-home {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    z-index: 1001;
+}
+
+/* ============================
+   Paneles Deslizantes
+   ============================ */
+.sliding-panel {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    border-radius: 16px 16px 0 0;
+    max-height: 85vh;
+    max-width: 100%;
+    z-index: 1001;
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.15);
+    overflow-y: auto;
+    display: none;
+}
+
+.sliding-panel.active {
+    transform: translateY(0);
+    display: block;
+}
+
+.panel-header {
+    padding: 1rem;
+    border-bottom: 1px solid #e9ecef;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    background: white;
+    z-index: 10;
+}
+
+.panel-header h5 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #333;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: #666;
+    cursor: pointer;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.close-btn:hover {
+    color: #333;
+}
+
+.panel-body {
+    padding: 1rem;
+    padding-bottom: 2rem;
+}
+
+/* ============================
+   Formularios en Paneles
+   ============================ */
+.form-label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #333;
+    margin-bottom: 0.4rem;
+}
+
+.form-control,
+.form-select {
+    padding: 0.65rem !important;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    min-height: 44px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.15);
+}
+
+textarea.form-control {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.btn {
+    min-height: 44px;
+    font-weight: 600;
+    border-radius: 6px;
+    font-size: 0.95rem;
+}
+
+/* ============================
+   Rutas en Parada
+   ============================ */
+.routes-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.route-card {
+    background: #f8f9fa;
+    padding: 0.75rem;
+    border-radius: 6px;
+    border-left: 4px solid #007bff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.route-info {
+    flex: 1;
+}
+
+.route-number {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #007bff;
+}
+
+.route-status {
+    font-size: 0.75rem;
+    color: #666;
+    margin-top: 0.2rem;
+}
+
+.route-status-badge {
+    font-size: 0.7rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 12px;
+    font-weight: 600;
+    color: white;
+}
+
+.route-status-badge.online {
+    background-color: #28a745;
+}
+
+.route-status-badge.offline {
+    background-color: #dc3545;
+}
+
+/* ============================
+   Chat
+   ============================ */
+.chat-container {
+    background: #f8f9fa;
+    border-radius: 6px;
+    padding: 0.75rem;
+    height: 200px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.chat-message {
+    padding: 0.65rem;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    word-wrap: break-word;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.chat-message.own {
+    background: #007bff;
+    color: white;
+    align-self: flex-end;
+    max-width: 85%;
+    border-bottom-right-radius: 0;
+}
+
+.chat-message.other {
+    background: white;
+    color: #333;
+    align-self: flex-start;
+    max-width: 85%;
+    border: 1px solid #ddd;
+    border-bottom-left-radius: 0;
+}
+
+.chat-time {
+    font-size: 0.7rem;
+    opacity: 0.7;
+    margin-top: 0.2rem;
+}
+
+#chatInput {
+    border-radius: 20px !important;
+    padding: 0.65rem 1rem !important;
+}
+
+.input-group-sm .btn {
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    border-radius: 20px !important;
+}
+
+/* ============================
+   Notificaciones Toast
+   ============================ */
+.notification-toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(150px);
+    background: #28a745;
+    color: white;
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    z-index: 1100;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.95rem;
+    transition: transform 0.3s ease;
+}
+
+.notification-toast.show {
+    transform: translateX(-50%) translateY(0);
+}
+
+/* ============================
+   Marcadores del Mapa
+   ============================ */
+.leaflet-marker-icon {
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.leaflet-popup-content-wrapper {
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    font-size: 0.9rem;
+}
+
+.leaflet-popup-content {
+    margin: 8px 0 !important;
+}
+
+.leaflet-popup-tip-container {
+    display: none;
+}
+
+/* ============================
+   Animaciones
+   ============================ */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(100%);
+    }
+    to {
+        transform: translateY(0);
+    }
+}
+
+/* ============================
+   Responsivo
+   ============================ */
+@media (max-height: 500px) {
+    .sliding-panel {
+        max-height: 95vh;
+    }
+
+    .chat-container {
+        height: 150px;
+    }
+}
+
+/* ============================
+   Scroll Personalizado
+   ============================ */
+.sliding-panel::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sliding-panel::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sliding-panel::-webkit-scrollbar-thumb {
+    background: #ddd;
+    border-radius: 3px;
+}
+
+.sliding-panel::-webkit-scrollbar-thumb:hover {
+    background: #999;
+}
+
+.chat-container::-webkit-scrollbar {
+    width: 4px;
+}
+
+.chat-container::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.chat-container::-webkit-scrollbar-thumb {
+    background: #bbb;
+    border-radius: 2px;
+}
